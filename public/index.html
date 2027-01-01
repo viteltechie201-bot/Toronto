@@ -1,0 +1,2266 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Toronto 2027 — Vendor Application</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: #ffffff; color: #0f172a; display: flex; justify-content: center; min-height: 100vh; }
+
+    .mobile-container {
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-y: auto;
+      box-shadow: 0 0 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .page { display: none; flex: 1; flex-direction: column; }
+    .page.active { display: flex; }
+
+    /* ---------- TOP BAR ---------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px 10px;
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+    .brand-pill {
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      color: #0369a1;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+    .step-badge {
+      font-size: 11px;
+      color: #64748b;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    /* ---------- HERO / LANDING ---------- */
+    .hero {
+      padding: 10px 20px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #ffffff;
+    }
+    .hero h1 {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+    .hero h2 {
+      margin-top: 6px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #0284c7;
+      letter-spacing: 0.5px;
+    }
+    .hero-sub {
+      margin-top: 10px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .hero-photo {
+      width: 100%;
+      margin-top: 16px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+      position: relative;
+    }
+    .hero-photo img {
+      width: 100%;
+      display: block;
+    }
+    .hero-caption {
+      margin-top: 14px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.4px;
+    }
+
+    .info-panel {
+      margin: 18px 20px 22px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+    .info-panel h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0369a1;
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14.5px;
+      color: #334155;
+    }
+    .info-item:last-child { border-bottom: none; }
+    .info-item .tick {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid #0284c7;
+      color: #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .cta-wrap {
+      margin: auto 20px 24px;
+      text-align: center;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 18px;
+      padding: 20px 16px;
+    }
+    .cta-wrap .cta-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: 0.5px;
+    }
+    .cta-wrap .cta-note {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: #0369a1;
+      letter-spacing: 1.2px;
+      font-weight: 600;
+    }
+    .btn-main {
+      width: 100%;
+      margin-top: 16px;
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-main:active { background: #0369a1; transform: scale(0.99); }
+
+    /* ---------- FORM PAGES ---------- */
+    .form-body { padding: 12px 20px 28px; flex: 1; background: #ffffff; }
+    .section-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #0369a1;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+    .section-sub {
+      font-size: 12.5px;
+      color: #64748b;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .fgroup { margin-bottom: 15px; }
+    .fgroup label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+    .fgroup label .req { color: #0284c7; }
+    .fgroup input,
+    .fgroup select,
+    .fgroup textarea {
+      width: 100%;
+      padding: 13px 13px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14.5px;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .fgroup textarea { min-height: 88px; resize: vertical; }
+    .fgroup input:focus,
+    .fgroup select:focus,
+    .fgroup textarea:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+    .fgroup input::placeholder,
+    .fgroup textarea::placeholder { color: #94a3b8; }
+
+    .radio-row { display: flex; gap: 12px; margin-top: 4px; }
+    .radio-pill {
+      flex: 1;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      background: #ffffff;
+      user-select: none;
+      transition: all 0.15s;
+    }
+    .radio-pill input { display: none; }
+    .radio-pill.selected {
+      border-color: #0284c7;
+      color: #0284c7;
+      background: #f0f9ff;
+    }
+
+    /* ---------- BOOTH SIZE — STRETCHED LINES ---------- */
+    .booth-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-bottom: 18px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .booth-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 16px 4px;
+      border-bottom: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: background 0.15s;
+      background: transparent;
+    }
+    .booth-row:hover { background: #f8fafc; }
+    .booth-row.selected {
+      background: #f0f9ff;
+      border-bottom-color: #0284c7;
+    }
+    .booth-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .booth-size {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .booth-desc {
+      font-size: 12px;
+      color: #64748b;
+    }
+    .booth-price {
+      font-size: 16px;
+      font-weight: 900;
+      color: #0284c7;
+      white-space: nowrap;
+    }
+
+    /* ---------- PARTICIPATION PRICING NOTE ---------- */
+    .period-note {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #0c4a6e;
+      line-height: 1.5;
+    }
+    .period-note strong { color: #0369a1; }
+    .period-note .mult {
+      display: inline-block;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+    .period-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #93c5fd;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .period-price-row .final {
+      color: #0284c7;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .check-row input {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: #0284c7;
+      flex-shrink: 0;
+    }
+
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid #bae6fd;
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+    .summary-label { font-size: 11px; letter-spacing: 1.5px; color: #0369a1; font-weight: 700; }
+    .summary-size { font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 8px; }
+    .summary-price { font-size: 26px; font-weight: 900; color: #0284c7; margin-top: 4px; }
+    .summary-note { font-size: 12px; color: #64748b; margin-top: 8px; line-height: 1.5; }
+
+    .btn-row { display: flex; gap: 12px; margin-top: 8px; }
+    .btn-back {
+      flex: 1;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-back:active { background: #f1f5f9; }
+    .btn-next {
+      flex: 2;
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 14.5px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-next:active { background: #0369a1; transform: scale(0.99); }
+
+    /* ---------- PAYMENT SUMMARY PAGE ---------- */
+    .pay-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+    .pay-card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+    .pay-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+    }
+    .pay-row:last-child { border-bottom: none; }
+    .pay-row .label { color: #64748b; font-weight: 600; }
+    .pay-row .value { color: #0f172a; font-weight: 800; text-align: right; }
+    .pay-row .value.total { color: #0284c7; font-size: 18px; font-weight: 900; }
+
+    .pay-option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.15s;
+    }
+    .pay-option.selected {
+      border-color: #0284c7;
+      background: #f0f9ff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+    .pay-option .radio-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pay-option.selected .radio-dot { border-color: #0284c7; }
+    .pay-option.selected .radio-dot::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #0284c7;
+    }
+    .pay-option .opt-title { font-size: 15px; font-weight: 800; color: #0f172a; }
+    .pay-option .opt-sub { font-size: 12px; color: #64748b; margin-top: 2px; }
+
+    /* =========================================================
+       PROFESSIONAL AUTO / MANUAL PAYMENT PAGES
+       ========================================================= */
+    .pro-page {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #eef5ff;
+      min-height: 100%;
+      position: relative;
+    }
+
+    .pro-header {
+      background: linear-gradient(135deg, #062b6f 0%, #0b46b8 55%, #1565e0 100%);
+      color: #ffffff;
+      padding: 18px 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 8px 22px rgba(11, 70, 184, 0.28);
+    }
+    .pro-header::after {
+      content: "";
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: -24px;
+      height: 44px;
+      background: #ffffff;
+      border-radius: 50%;
+      opacity: 0.18;
+    }
+    .pro-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 1;
+    }
+    .pro-swoosh {
+      width: 42px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+    .pro-brand-text .pro-title {
+      font-size: 23px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 0.3px;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+    .pro-brand-text .pro-sub {
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-style: italic;
+      color: #dbeafe;
+      letter-spacing: 0.4px;
+    }
+    .pro-secure {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      z-index: 1;
+      text-align: left;
+    }
+    .pro-secure .shield {
+      width: 30px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+    .pro-secure .sec-line1 {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    .pro-secure .sec-line2 {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #4ade80;
+      line-height: 1.2;
+    }
+
+    .pro-strip {
+      margin: -14px 18px 14px;
+      background: #e3edfb;
+      border: 1px solid #c9ddf8;
+      border-radius: 999px;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .pro-strip .strip-icon { width: 18px; height: 18px; flex-shrink: 0; }
+    .pro-strip .strip-main {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #0b3b91;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+    .pro-strip .strip-div { width: 1px; height: 14px; background: #9bb8e4; }
+    .pro-strip .strip-note {
+      font-size: 11px;
+      font-weight: 600;
+      color: #1e3a6e;
+      line-height: 1.2;
+    }
+
+    .pro-wrap {
+      padding: 0 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .pro-card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      border: 1px solid #e4eefb;
+    }
+
+    .pkg-top {
+      background: linear-gradient(135deg, #0b46b8 0%, #1466e2 100%);
+      color: #ffffff;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pkg-top-left { display: flex; align-items: center; gap: 12px; }
+    .pkg-icon { width: 40px; height: 40px; flex-shrink: 0; }
+    .pkg-top-title { font-size: 20px; font-weight: 900; line-height: 1.1; }
+    .pkg-top-sub { font-size: 11.5px; color: #cfe0ff; margin-top: 2px; font-weight: 600; }
+    .pkg-badge {
+      background: #dbeafe;
+      color: #0b3b91;
+      font-size: 17px;
+      font-weight: 900;
+      padding: 9px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+    }
+
+    .pkg-amount-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 16px 18px;
+      gap: 12px;
+      background: #ffffff;
+    }
+    .pkg-amount-left { display: flex; align-items: center; gap: 12px; }
+    .pkg-bag { width: 40px; height: 44px; flex-shrink: 0; }
+    .pkg-amount-label { font-size: 16px; font-weight: 800; color: #16264a; }
+    .pkg-amount-value {
+      font-size: 26px;
+      font-weight: 900;
+      color: #0b3b91;
+      white-space: nowrap;
+      position: relative;
+    }
+    .pkg-amount-value::after {
+      content: "";
+      display: block;
+      height: 4px;
+      margin-top: 2px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #1565e0, #60a5fa, #1565e0);
+    }
+
+    .email-card-head {
+      background: linear-gradient(135deg, #0b46b8 0%, #1466e2 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .email-card-head .mail-icon { width: 28px; height: 22px; flex-shrink: 0; }
+    .email-card-head .email-head-title { font-size: 19px; font-weight: 900; letter-spacing: 0.2px; }
+    .email-card-body { padding: 14px 14px 16px; background: #ffffff; }
+    .email-copy-row { display: flex; gap: 10px; align-items: stretch; }
+    .email-pill {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #e8f1ff;
+      border: 1px solid #cfe0ff;
+      border-radius: 12px;
+      padding: 13px 12px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0b3b91;
+      min-width: 0;
+      word-break: break-all;
+    }
+    .email-pill .copy-icon { width: 20px; height: 20px; flex-shrink: 0; }
+    .btn-copy-pro {
+      background: linear-gradient(180deg, #1d6df2 0%, #0b46b8 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 0 18px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(11, 70, 184, 0.35);
+      flex-shrink: 0;
+      transition: transform 0.12s;
+    }
+    .btn-copy-pro:active { transform: scale(0.97); }
+
+    .copied-banner {
+      margin-top: 12px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #15803d;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+    .copied-banner.show { display: flex; }
+    .copied-banner .ok-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .input-card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e4eefb;
+      padding: 16px;
+    }
+    .input-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .input-card-head .user-icon { width: 30px; height: 30px; flex-shrink: 0; }
+    .input-card-head label { font-size: 16px; font-weight: 800; color: #16264a; }
+    .input-card-head .req { color: #dc2626; margin-left: 3px; }
+    .pro-input {
+      width: 100%;
+      padding: 14px 14px;
+      border: 2px solid #1d6df2;
+      border-radius: 12px;
+      font-size: 15.5px;
+      color: #0f172a;
+      outline: none;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 109, 242, 0.10);
+    }
+    .pro-input::placeholder { color: #94a3b8; font-weight: 500; }
+    .pro-input:focus { border-color: #0b46b8; }
+
+    .pro-actions {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .btn-pro-back {
+      flex: 0 0 34%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 2px solid #0b46b8;
+      color: #0b46b8;
+      border-radius: 999px;
+      padding: 14px 10px;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(11, 70, 184, 0.12);
+    }
+    .btn-pro-back:active { background: #eef5ff; }
+
+    .btn-pro-go {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(180deg, #16a34a 0%, #0c7a32 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.42);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.12s;
+    }
+    .btn-pro-go:active { transform: scale(0.98); }
+    .btn-pro-go .go-check {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #0c7a32;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .btn-pro-go .go-text-wrap { text-align: left; flex: 1; min-width: 0; }
+    .btn-pro-go .go-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-pro-go .go-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #dcfce7;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-pro-go .go-arrow { font-size: 22px; font-weight: 900; flex-shrink: 0; }
+
+    .trust-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 4px 0;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: 1;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #16264a;
+      line-height: 1.2;
+    }
+    .trust-item svg { width: 24px; height: 24px; flex-shrink: 0; }
+    .trust-div { width: 1px; height: 26px; background: #bcd2f5; flex-shrink: 0; }
+
+    .pro-footer {
+      margin-top: auto;
+      background: linear-gradient(135deg, #062b6f 0%, #0b46b8 65%, #1565e0 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 22px 16px 16px;
+      position: relative;
+      border-top-left-radius: 40px;
+      border-top-right-radius: 40px;
+      overflow: hidden;
+    }
+    .pro-footer::before {
+      content: "";
+      position: absolute;
+      top: -16px;
+      left: -10%;
+      width: 120%;
+      height: 34px;
+      background: #eef5ff;
+      border-radius: 50%;
+    }
+    .pro-footer .foot-text {
+      position: relative;
+      font-size: 13.5px;
+      font-style: italic;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .pro-footer .foot-line { width: 36px; height: 1.5px; background: rgba(255, 255, 255, 0.7); display: inline-block; }
+
+    /* ---------- CONFIRMATION / DONE ---------- */
+    .done-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 34px 24px;
+      background: #ffffff;
+    }
+    .done-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 3px solid #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      color: #0284c7;
+      margin-bottom: 22px;
+      box-shadow: 0 0 30px rgba(2, 132, 199, 0.18);
+    }
+    .done-title { font-size: 24px; font-weight: 900; color: #0f172a; margin-bottom: 12px; }
+    .done-desc { font-size: 14px; color: #64748b; line-height: 1.6; margin-bottom: 26px; }
+    .btn-done {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 40px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-receipt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+      background: #6b21a8;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 34px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(107, 33, 168, 0.3);
+    }
+    .btn-receipt:active { background: #581c87; }
+
+    /* ---------- UTILITIES ---------- */
+    #loading-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      z-index: 9999; display: none;
+      flex-direction: column; align-items: center; justify-content: center;
+      backdrop-filter: blur(3px);
+    }
+    #loading-overlay.active { display: flex; }
+    .spinner {
+      border: 5px solid #e2e8f0;
+      border-top: 5px solid #0284c7;
+      border-radius: 50%;
+      width: 58px; height: 58px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0284c7;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+      z-index: 10000;
+      display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+<div id="loading-overlay"><div class="spinner"></div></div>
+<div class="toast" id="toast">Copied!</div>
+
+<div class="mobile-container">
+
+  <!-- PAGE 1: HERO / LANDING -->
+  <div class="page active" id="page-hero">
+    <div class="topbar">
+      <div class="brand-pill">TORONTO • 2027</div>
+      <div class="step-badge">VENDOR PORTAL</div>
+    </div>
+
+    <div class="hero">
+      <h1>VENDOR APPLICATION</h1>
+      <h2>INTO THE MILLENNIUM</h2>
+      <div class="hero-sub">COMMERCIAL EXHIBITOR REGISTRATION</div>
+
+      <div class="hero-photo">
+        <img src="arena.jpg" alt="Toronto arena stage">
+      </div>
+
+      <div class="hero-caption">BACKSTREET BOYS TORONTO RESIDENCY</div>
+    </div>
+
+    <div class="info-panel">
+      <h3>EXHIBITOR INFORMATION</h3>
+      <div class="info-item"><span class="tick">✓</span><span>Business &amp; applicant details</span></div>
+      <div class="info-item"><span class="tick">✓</span><span>Product and service description</span></div>
+      <div class="info-item"><span class="tick">✓</span><span>Booth selection and dimensions</span></div>
+      <div class="info-item"><span class="tick">✓</span><span>Pricing and payment acknowledgment</span></div>
+      <div class="info-item"><span class="tick">✓</span><span>Terms and declaration</span></div>
+    </div>
+
+    <div class="cta-wrap">
+      <div class="cta-title">REGISTER YOUR INTEREST</div>
+      <div class="cta-note">2027 TORONTO • VENDOR REGISTRATION</div>
+      <button class="btn-main" onclick="goToPage('page-applicant')">START APPLICATION</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2: APPLICANT INFORMATION -->
+  <div class="page" id="page-applicant">
+    <div class="topbar">
+      <div class="brand-pill">TORONTO • 2027</div>
+      <div class="step-badge">STEP 1 OF 4</div>
+    </div>
+
+    <div class="form-body">
+      <div class="section-title">Applicant Information</div>
+      <div class="section-sub">Provide the legal and contact details of the person or company submitting this vendor application.</div>
+
+      <div class="fgroup">
+        <label>Full legal name <span class="req">*</span></label>
+        <input type="text" id="fullName" placeholder="e.g. Jane Doe">
+      </div>
+      <div class="fgroup">
+        <label>Business / company name <span class="req">*</span></label>
+        <input type="text" id="companyName" placeholder="e.g. Northstar Merch Co.">
+      </div>
+      <div class="fgroup">
+        <label>Business registration number</label>
+        <input type="text" id="regNumber" placeholder="Optional">
+      </div>
+      <div class="fgroup">
+        <label>Email address <span class="req">*</span></label>
+        <input type="email" id="email" placeholder="name@company.com">
+      </div>
+      <div class="fgroup">
+        <label>Contact telephone <span class="req">*</span></label>
+        <input type="tel" id="phone" placeholder="+1 (416) 555-0100">
+      </div>
+      <div class="fgroup">
+        <label>Business address <span class="req">*</span></label>
+        <input type="text" id="address" placeholder="Street, City, Province, Postal Code">
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="goToPage('page-hero')">BACK</button>
+        <button class="btn-next" onclick="validateApplicant()">CONTINUE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3: BUSINESS & PRODUCT -->
+  <div class="page" id="page-business">
+    <div class="topbar">
+      <div class="brand-pill">TORONTO • 2027</div>
+      <div class="step-badge">STEP 2 OF 4</div>
+    </div>
+
+    <div class="form-body">
+      <div class="section-title">Business &amp; Product Information</div>
+      <div class="section-sub">Tell us what you will be selling or presenting at the event.</div>
+
+      <div class="fgroup">
+        <label>Business category <span class="req">*</span></label>
+        <select id="category">
+          <option value="">Select a category</option>
+          <option>Merchandise</option>
+          <option>Food &amp; Beverage</option>
+          <option>Apparel</option>
+          <option>Art &amp; Crafts</option>
+          <option>Technology</option>
+          <option>Services</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="fgroup">
+        <label>Describe your products or services <span class="req">*</span></label>
+        <textarea id="description" placeholder="Briefly describe what you plan to sell or showcase."></textarea>
+      </div>
+      <div class="fgroup">
+        <label>Previous vending experience</label>
+        <textarea id="experience" placeholder="Optional — list past events, markets or exhibitions."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="goToPage('page-applicant')">BACK</button>
+        <button class="btn-next" onclick="validateBusiness()">CONTINUE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 4: BOOTH SIZE & PRICING -->
+  <div class="page" id="page-booth">
+    <div class="topbar">
+      <div class="brand-pill">TORONTO • 2027</div>
+      <div class="step-badge">STEP 3 OF 4</div>
+    </div>
+
+    <div class="form-body">
+      <div class="section-title">Booth Size &amp; Pricing</div>
+      <div class="section-sub">Select a booth package. Prices are shown in CAD.</div>
+
+      <div class="booth-list" id="boothList">
+        <div class="booth-row" data-size="6 × 6 ft" data-price="450">
+          <div class="booth-left">
+            <div class="booth-size">6 × 6 ft</div>
+            <div class="booth-desc">Small vendor display</div>
+          </div>
+          <div class="booth-price">CAD $450</div>
+        </div>
+        <div class="booth-row selected" data-size="10 × 10 ft" data-price="850">
+          <div class="booth-left">
+            <div class="booth-size">10 × 10 ft</div>
+            <div class="booth-desc">Standard vendor booth</div>
+          </div>
+          <div class="booth-price">CAD $850</div>
+        </div>
+        <div class="booth-row" data-size="10 × 20 ft" data-price="1500">
+          <div class="booth-left">
+            <div class="booth-size">10 × 20 ft</div>
+            <div class="booth-desc">Large vendor booth</div>
+          </div>
+          <div class="booth-price">CAD $1,500</div>
+        </div>
+        <div class="booth-row" data-size="20 × 20 ft" data-price="2800">
+          <div class="booth-left">
+            <div class="booth-size">20 × 20 ft</div>
+            <div class="booth-desc">Premium exhibition space</div>
+          </div>
+          <div class="booth-price">CAD $2,800</div>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <label>Preferred participation period</label>
+        <select id="period" onchange="updatePeriodPricing()">
+          <option>Full residency</option>
+          <option>February 2027</option>
+          <option>March 2027</option>
+          <option>Selected concert dates (subject to availability)</option>
+        </select>
+        <div class="period-note" id="periodNote">
+          <strong>Full residency</strong> includes access to all scheduled residency dates across February–March 2027.
+          <span class="mult">×1.5</span>
+          <div class="period-price-row">
+            <span>Adjusted booth fee</span>
+            <span class="final" id="periodFinalPrice">CAD $1,275</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <label>Electrical power required?</label>
+        <div class="radio-row" id="powerRow">
+          <label class="radio-pill selected" data-value="Yes"><input type="radio" name="power" value="Yes" checked>Yes</label>
+          <label class="radio-pill" data-value="No"><input type="radio" name="power" value="No">No</label>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="goToPage('page-business')">BACK</button>
+        <button class="btn-next" onclick="goToPage('page-review')">CONTINUE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 5: ACKNOWLEDGMENT & DECLARATION -->
+  <div class="page" id="page-review">
+    <div class="topbar">
+      <div class="brand-pill">TORONTO • 2027</div>
+      <div class="step-badge">STEP 4 OF 4</div>
+    </div>
+
+    <div class="form-body">
+      <div class="section-title">Pricing Acknowledgment</div>
+      <div class="section-sub">Review the selected package and confirm your acknowledgment.</div>
+
+      <div class="summary-box">
+        <div class="summary-label">SELECTED PACKAGE</div>
+        <div class="summary-size" id="summarySize">10 × 10 ft</div>
+        <div class="summary-price" id="summaryPrice">CAD $1,275</div>
+        <div class="summary-note" id="summaryNote">Full residency ×1.5 applied. Booth fee only. Taxes, electricity, insurance and other charges are not included.</div>
+      </div>
+
+      <div class="check-row">
+        <input type="checkbox" id="ackPrices">
+        <span>I acknowledge the displayed booth prices and understand that submission of this form does not guarantee booth allocation.</span>
+      </div>
+      <div class="check-row">
+        <input type="checkbox" id="ackAccurate">
+        <span>I confirm that the information supplied in this application is accurate and complete.</span>
+      </div>
+
+      <div class="section-title" style="margin-top:24px; font-size:17px;">Applicant Declaration</div>
+      <div class="check-row" style="margin-top:10px;">
+        <input type="checkbox" id="ackDeclaration">
+        <span>I understand that any actual vendor participation is subject to approval by the authorised event organiser and venue, availability, applicable permits, insurance requirements, and a formal written agreement.</span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="goToPage('page-booth')">BACK</button>
+        <button class="btn-next" onclick="goToPayment()">SUBMIT APPLICATION</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 6: PAYMENT SUMMARY -->
+  <div class="page" id="page-payment">
+    <div class="topbar">
+      <div class="brand-pill">TORONTO • 2027</div>
+      <div class="step-badge">PAYMENT</div>
+    </div>
+
+    <div class="form-body">
+      <div class="section-title">Payment Summary</div>
+      <div class="section-sub">Review your selected package and choose how you would like to pay.</div>
+
+      <div class="pay-card">
+        <div class="pay-card-title">Selected Package</div>
+        <div class="pay-row">
+          <span class="label">Booth package</span>
+          <span class="value" id="paySummarySize">10 × 10 ft</span>
+        </div>
+        <div class="pay-row">
+          <span class="label">Description</span>
+          <span class="value" id="paySummaryDesc">Standard vendor booth</span>
+        </div>
+        <div class="pay-row">
+          <span class="label">Participation</span>
+          <span class="value" id="paySummaryPeriod">Full residency</span>
+        </div>
+        <div class="pay-row">
+          <span class="label">Base booth fee</span>
+          <span class="value" id="paySummaryBase">CAD $850</span>
+        </div>
+        <div class="pay-row" id="paySummaryMultRow">
+          <span class="label">Full residency factor</span>
+          <span class="value" id="paySummaryMult">×1.5</span>
+        </div>
+        <div class="pay-row">
+          <span class="label">Total payable</span>
+          <span class="value total" id="paySummaryTotal">CAD $1,275</span>
+        </div>
+      </div>
+
+      <div class="section-title" style="font-size:17px; margin-bottom:12px;">Payment Method</div>
+
+      <div class="pay-option selected" id="optAuto" onclick="selectPayment('auto')">
+        <div class="radio-dot"></div>
+        <div>
+          <div class="opt-title">AUTO PAYMENT</div>
+          <div class="opt-sub">Pay using the provided payment email</div>
+        </div>
+      </div>
+
+      <div class="pay-option" id="optManual" onclick="selectPayment('manual')">
+        <div class="radio-dot"></div>
+        <div>
+          <div class="opt-title">MANUAL PAYMENT</div>
+          <div class="opt-sub">Send payment and enter your reference details</div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:20px;">
+        <button class="btn-back" onclick="goToPage('page-review')">BACK</button>
+        <button class="btn-next" onclick="proceedPayment()">PROCEED</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 7: AUTO PAYMENT -->
+  <div class="page" id="page-auto">
+    <div class="pro-page">
+
+      <div class="pro-header">
+        <div class="pro-brand">
+          <svg class="pro-swoosh" viewBox="0 0 60 44" fill="none">
+            <path d="M4 36 C22 30 36 18 54 4 C44 16 34 26 20 34 Z" fill="#ffffff" opacity="0.95"/>
+            <path d="M8 40 C26 34 40 22 56 10 C48 22 36 32 22 39 Z" fill="#93c5fd" opacity="0.9"/>
+            <path d="M14 43 C30 38 44 28 58 18 C50 28 38 37 24 42 Z" fill="#38bdf8" opacity="0.85"/>
+          </svg>
+          <div class="pro-brand-text">
+            <div class="pro-title">Auto Payment</div>
+            <div class="pro-sub">Fast • Secure • Reliable</div>
+          </div>
+        </div>
+        <div class="pro-secure">
+          <svg class="shield" viewBox="0 0 24 28" fill="none">
+            <path d="M12 1 L22 5 V13 C22 20 17.5 24.8 12 27 C6.5 24.8 2 20 2 13 V5 Z" fill="#16a34a" stroke="#86efac" stroke-width="1.2"/>
+            <rect x="8" y="12" width="8" height="7" rx="1.6" fill="#ffffff"/>
+            <path d="M9.5 12 V9.5 C9.5 8 10.6 7 12 7 C13.4 7 14.5 8 14.5 9.5 V12" stroke="#ffffff" stroke-width="1.8" fill="none"/>
+          </svg>
+          <div>
+            <div class="sec-line1">Secure Payment</div>
+            <div class="sec-line2">SSL Encrypted</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pro-strip">
+        <svg class="strip-icon" viewBox="0 0 24 24" fill="none" stroke="#0b46b8" stroke-width="2">
+          <rect x="3" y="5" width="18" height="16" rx="3"/>
+          <path d="M3 10 H21 M8 3 V7 M16 3 V7"/>
+        </svg>
+        <span class="strip-main">TORONTO • 2027</span>
+        <span class="strip-div"></span>
+        <span class="strip-note">Complete your payment to proceed</span>
+      </div>
+
+      <div class="pro-wrap">
+
+        <div class="pro-card">
+          <div class="pkg-top">
+            <div class="pkg-top-left">
+              <svg class="pkg-icon" viewBox="0 0 48 48" fill="none">
+                <path d="M24 5 L42 14 V34 L24 43 L6 34 V14 Z" fill="#ffffff"/>
+                <path d="M6 14 L24 23 L42 14" stroke="#0b46b8" stroke-width="2.4" fill="none"/>
+                <path d="M24 23 V43" stroke="#0b46b8" stroke-width="2.4"/>
+                <path d="M15 9.5 L33 18.5" stroke="#0b46b8" stroke-width="2.4"/>
+              </svg>
+              <div>
+                <div class="pkg-top-title">Package to Pay</div>
+                <div class="pkg-top-sub">Selected Package</div>
+              </div>
+            </div>
+            <div class="pkg-badge" id="autoPkgSize">10 × 10 ft</div>
+          </div>
+          <div class="pkg-amount-row">
+            <div class="pkg-amount-left">
+              <svg class="pkg-bag" viewBox="0 0 44 48" fill="none">
+                <path d="M11 14 H33 L37 44 H7 Z" fill="#0b46b8"/>
+                <path d="M15 14 V11 C15 7.5 18 5 22 5 C26 5 29 7.5 29 11 V14" stroke="#0b46b8" stroke-width="3" fill="none"/>
+                <text x="22" y="35" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="900">$</text>
+              </svg>
+              <div class="pkg-amount-label">Amount Payable</div>
+            </div>
+            <div class="pkg-amount-value" id="autoPkgTotal">CAD $1,275</div>
+          </div>
+        </div>
+
+        <div class="pro-card">
+          <div class="email-card-head">
+            <svg class="mail-icon" viewBox="0 0 30 24" fill="none">
+              <rect x="1.5" y="2" width="27" height="20" rx="3.5" fill="#ffffff"/>
+              <path d="M3 5 L15 13 L27 5" stroke="#0b46b8" stroke-width="2.4" fill="none"/>
+            </svg>
+            <div class="email-head-title">Payment Email Address</div>
+          </div>
+          <div class="email-card-body">
+            <div class="email-copy-row">
+              <div class="email-pill">
+                <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="#0b46b8" stroke-width="2">
+                  <rect x="8" y="8" width="12" height="13" rx="2"/>
+                  <path d="M5 16 V5 C5 4 6 3 7 3 H16"/>
+                </svg>
+                <span id="autoEmailText"></span>
+              </div>
+              <button class="btn-copy-pro" onclick="copyEmail('auto')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+                  <rect x="8" y="8" width="12" height="13" rx="2"/>
+                  <path d="M5 16 V5 C5 4 6 3 7 3 H16"/>
+                </svg>
+                Copy
+              </button>
+            </div>
+            <div class="copied-banner" id="autoCopiedBanner">
+              <span class="ok-circle">✓</span>
+              <span>Email address copied successfully!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-card">
+          <div class="input-card-head">
+            <svg class="user-icon" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="10" r="6" fill="#0b46b8"/>
+              <path d="M4 29 C4 21 9 17 16 17 C23 17 28 21 28 29 Z" fill="#0b46b8"/>
+            </svg>
+            <label>Your Name <span class="req">*</span></label>
+          </div>
+          <input class="pro-input" type="text" id="autoName" placeholder="Enter your full name">
+        </div>
+
+        <div class="pro-actions">
+          <button class="btn-pro-back" onclick="goToPage('page-payment')">
+            <span style="font-size:20px;line-height:1;">‹</span> Back
+          </button>
+          <button class="btn-pro-go" onclick="submitAutoPayment()">
+            <span class="go-check">✓</span>
+            <span class="go-text-wrap">
+              <span class="go-title">I Have Completed Payment</span>
+              <span class="go-sub">Proceed to complete your payment</span>
+            </span>
+            <span class="go-arrow">›</span>
+          </button>
+        </div>
+
+        <div class="trust-row">
+          <div class="trust-item">
+            <svg viewBox="0 0 24 28" fill="none">
+              <path d="M12 1 L22 5 V13 C22 20 17.5 24.8 12 27 C6.5 24.8 2 20 2 13 V5 Z" fill="#0b46b8"/>
+              <rect x="8.5" y="12" width="7" height="6" rx="1.4" fill="#ffffff"/>
+              <path d="M9.8 12 V9.8 C9.8 8.5 10.8 7.6 12 7.6 C13.2 7.6 14.2 8.5 14.2 9.8 V12" stroke="#ffffff" stroke-width="1.6" fill="none"/>
+            </svg>
+            <span>Your information is protected</span>
+          </div>
+          <div class="trust-div"></div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 28" fill="none">
+              <path d="M14 2 L5 16 H11 L9 26 L20 11 H13 Z" fill="#0b46b8"/>
+            </svg>
+            <span>Fast &amp; Reliable Processing</span>
+          </div>
+          <div class="trust-div"></div>
+          <div class="trust-item">
+            <svg viewBox="0 0 28 28" fill="none">
+              <path d="M6 14 C6 9 10 6 15 6 C19.5 6 23 9.2 23 13.2 C23 15.6 22 17.4 20 18.4 V22 H17 V19.4 C16.3 19.6 15.6 19.7 15 19.7 C13 19.7 11.2 19 9.7 17.7 L8 19 H5.5 V15.8 Z" fill="#0b46b8"/>
+              <path d="M23 19 C25.2 20.4 26 22.4 25 25" stroke="#0b46b8" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            </svg>
+            <span>24/7 Support</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pro-footer">
+        <div class="foot-text">
+          <span class="foot-line"></span>
+          Secure Payments. Your Trust, Our Priority.
+          <span class="foot-line"></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PAGE 8: MANUAL PAYMENT -->
+  <div class="page" id="page-manual">
+    <div class="pro-page">
+
+      <div class="pro-header">
+        <div class="pro-brand">
+          <svg class="pro-swoosh" viewBox="0 0 60 44" fill="none">
+            <path d="M4 36 C22 30 36 18 54 4 C44 16 34 26 20 34 Z" fill="#ffffff" opacity="0.95"/>
+            <path d="M8 40 C26 34 40 22 56 10 C48 22 36 32 22 39 Z" fill="#93c5fd" opacity="0.9"/>
+            <path d="M14 43 C30 38 44 28 58 18 C50 28 38 37 24 42 Z" fill="#38bdf8" opacity="0.85"/>
+          </svg>
+          <div class="pro-brand-text">
+            <div class="pro-title">Manual Payment</div>
+            <div class="pro-sub">Fast • Secure • Reliable</div>
+          </div>
+        </div>
+        <div class="pro-secure">
+          <svg class="shield" viewBox="0 0 24 28" fill="none">
+            <path d="M12 1 L22 5 V13 C22 20 17.5 24.8 12 27 C6.5 24.8 2 20 2 13 V5 Z" fill="#16a34a" stroke="#86efac" stroke-width="1.2"/>
+            <rect x="8" y="12" width="8" height="7" rx="1.6" fill="#ffffff"/>
+            <path d="M9.5 12 V9.5 C9.5 8 10.6 7 12 7 C13.4 7 14.5 8 14.5 9.5 V12" stroke="#ffffff" stroke-width="1.8" fill="none"/>
+          </svg>
+          <div>
+            <div class="sec-line1">Secure Payment</div>
+            <div class="sec-line2">SSL Encrypted</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pro-strip">
+        <svg class="strip-icon" viewBox="0 0 24 24" fill="none" stroke="#0b46b8" stroke-width="2">
+          <rect x="3" y="5" width="18" height="16" rx="3"/>
+          <path d="M3 10 H21 M8 3 V7 M16 3 V7"/>
+        </svg>
+        <span class="strip-main">TORONTO • 2027</span>
+        <span class="strip-div"></span>
+        <span class="strip-note">Complete your payment to proceed</span>
+      </div>
+
+      <div class="pro-wrap">
+
+        <div class="pro-card">
+          <div class="pkg-top">
+            <div class="pkg-top-left">
+              <svg class="pkg-icon" viewBox="0 0 48 48" fill="none">
+                <path d="M24 5 L42 14 V34 L24 43 L6 34 V14 Z" fill="#ffffff"/>
+                <path d="M6 14 L24 23 L42 14" stroke="#0b46b8" stroke-width="2.4" fill="none"/>
+                <path d="M24 23 V43" stroke="#0b46b8" stroke-width="2.4"/>
+                <path d="M15 9.5 L33 18.5" stroke="#0b46b8" stroke-width="2.4"/>
+              </svg>
+              <div>
+                <div class="pkg-top-title">Package to Pay</div>
+                <div class="pkg-top-sub">Selected Package</div>
+              </div>
+            </div>
+            <div class="pkg-badge" id="manualPkgSize">10 × 10 ft</div>
+          </div>
+          <div class="pkg-amount-row">
+            <div class="pkg-amount-left">
+              <svg class="pkg-bag" viewBox="0 0 44 48" fill="none">
+                <path d="M11 14 H33 L37 44 H7 Z" fill="#0b46b8"/>
+                <path d="M15 14 V11 C15 7.5 18 5 22 5 C26 5 29 7.5 29 11 V14" stroke="#0b46b8" stroke-width="3" fill="none"/>
+                <text x="22" y="35" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="900">$</text>
+              </svg>
+              <div class="pkg-amount-label">Amount Payable</div>
+            </div>
+            <div class="pkg-amount-value" id="manualPkgTotal">CAD $1,275</div>
+          </div>
+        </div>
+
+        <div class="pro-card">
+          <div class="email-card-head">
+            <svg class="mail-icon" viewBox="0 0 30 24" fill="none">
+              <rect x="1.5" y="2" width="27" height="20" rx="3.5" fill="#ffffff"/>
+              <path d="M3 5 L15 13 L27 5" stroke="#0b46b8" stroke-width="2.4" fill="none"/>
+            </svg>
+            <div class="email-head-title">Payment Email Address</div>
+          </div>
+          <div class="email-card-body">
+            <div class="email-copy-row">
+              <div class="email-pill">
+                <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="#0b46b8" stroke-width="2">
+                  <rect x="8" y="8" width="12" height="13" rx="2"/>
+                  <path d="M5 16 V5 C5 4 6 3 7 3 H16"/>
+                </svg>
+                <span id="manualEmailText"></span>
+              </div>
+              <button class="btn-copy-pro" onclick="copyEmail('manual')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+                  <rect x="8" y="8" width="12" height="13" rx="2"/>
+                  <path d="M5 16 V5 C5 4 6 3 7 3 H16"/>
+                </svg>
+                Copy
+              </button>
+            </div>
+            <div class="copied-banner" id="manualCopiedBanner">
+              <span class="ok-circle">✓</span>
+              <span>Email address copied successfully!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-card">
+          <div class="input-card-head">
+            <svg class="user-icon" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="10" r="6" fill="#0b46b8"/>
+              <path d="M4 29 C4 21 9 17 16 17 C23 17 28 21 28 29 Z" fill="#0b46b8"/>
+            </svg>
+            <label>Sender Name <span class="req">*</span></label>
+          </div>
+          <input class="pro-input" type="text" id="manualSender" placeholder="Name on the payment account">
+        </div>
+
+        <div class="input-card">
+          <div class="input-card-head">
+            <svg class="user-icon" viewBox="0 0 32 32" fill="none">
+              <rect x="5" y="4" width="22" height="24" rx="4" fill="#0b46b8"/>
+              <path d="M10 12 H22 M10 17 H22 M10 22 H17" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <label>what is security answer? <span class="req">*</span></label>
+          </div>
+          <input class="pro-input" type="text" id="manualRef" placeholder="Security answer">
+        </div>
+
+        <div class="pro-actions">
+          <button class="btn-pro-back" onclick="goToPage('page-payment')">
+            <span style="font-size:20px;line-height:1;">‹</span> Back
+          </button>
+          <button class="btn-pro-go" onclick="submitManualPayment()">
+            <span class="go-check">✓</span>
+            <span class="go-text-wrap">
+              <span class="go-title">I Have Completed Payment</span>
+              <span class="go-sub">Proceed to complete your payment</span>
+            </span>
+            <span class="go-arrow">›</span>
+          </button>
+        </div>
+
+        <div class="trust-row">
+          <div class="trust-item">
+            <svg viewBox="0 0 24 28" fill="none">
+              <path d="M12 1 L22 5 V13 C22 20 17.5 24.8 12 27 C6.5 24.8 2 20 2 13 V5 Z" fill="#0b46b8"/>
+              <rect x="8.5" y="12" width="7" height="6" rx="1.4" fill="#ffffff"/>
+              <path d="M9.8 12 V9.8 C9.8 8.5 10.8 7.6 12 7.6 C13.2 7.6 14.2 8.5 14.2 9.8 V12" stroke="#ffffff" stroke-width="1.6" fill="none"/>
+            </svg>
+            <span>Your information is protected</span>
+          </div>
+          <div class="trust-div"></div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 28" fill="none">
+              <path d="M14 2 L5 16 H11 L9 26 L20 11 H13 Z" fill="#0b46b8"/>
+            </svg>
+            <span>Fast &amp; Reliable Processing</span>
+          </div>
+          <div class="trust-div"></div>
+          <div class="trust-item">
+            <svg viewBox="0 0 28 28" fill="none">
+              <path d="M6 14 C6 9 10 6 15 6 C19.5 6 23 9.2 23 13.2 C23 15.6 22 17.4 20 18.4 V22 H17 V19.4 C16.3 19.6 15.6 19.7 15 19.7 C13 19.7 11.2 19 9.7 17.7 L8 19 H5.5 V15.8 Z" fill="#0b46b8"/>
+              <path d="M23 19 C25.2 20.4 26 22.4 25 25" stroke="#0b46b8" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            </svg>
+            <span>24/7 Support</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pro-footer">
+        <div class="foot-text">
+          <span class="foot-line"></span>
+          Secure Payments. Your Trust, Our Priority.
+          <span class="foot-line"></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PAGE 9: PAYMENT CONFIRMATION -->
+  <div class="page" id="page-done">
+    <div class="topbar">
+      <div class="brand-pill">TORONTO • 2027</div>
+      <div class="step-badge">CONFIRMED</div>
+    </div>
+    <div class="done-screen">
+      <div class="done-ring">✔</div>
+      <div class="done-title" id="doneTitle">Payment Details Submitted</div>
+      <div class="done-desc" id="doneDesc">
+        Thank you. Your payment information has been received and your vendor application is complete.
+      </div>
+      <button class="btn-done" onclick="location.reload()">DONE</button>
+      <a class="btn-receipt" id="downloadReceiptBtn" href="#" style="display:none;" onclick="event.preventDefault(); openReceipt();">
+        ⬇ Download Receipt
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let PAYMENT_EMAILS = { paymentEmailAuto: '', paymentEmailManual: '' };
+
+  async function loadPaymentConfig() {
+    try {
+      const r = await fetch('/api/config');
+      PAYMENT_EMAILS = await r.json();
+    } catch (e) {
+      console.error('Failed to load payment config:', e);
+    }
+  }
+
+  const FULL_RESIDENCY_MULTIPLIER = 1.5;
+
+  let formData = {};
+  let selectedPackage = { size: '10 × 10 ft', desc: 'Standard vendor booth', basePrice: 850, price: 1275 };
+  let paymentMethod = 'auto';
+  let receiptData = null;
+  let paymentRequestId = null;
+
+  /* ---------- PRICING HELPERS ---------- */
+  function getPeriod() {
+    return document.getElementById('period')?.value || 'Full residency';
+  }
+
+  function getMultiplier() {
+    return getPeriod() === 'Full residency' ? FULL_RESIDENCY_MULTIPLIER : 1;
+  }
+
+  function computePrice(basePrice) {
+    return Math.round(basePrice * getMultiplier());
+  }
+
+  function refreshSelectedPrice() {
+    selectedPackage.price = computePrice(selectedPackage.basePrice);
+  }
+
+  function updatePeriodPricing() {
+    refreshSelectedPrice();
+    const period = getPeriod();
+    const mult = getMultiplier();
+
+    const note = document.getElementById('periodNote');
+    if (period === 'Full residency') {
+      note.innerHTML =
+        `<strong>Full residency</strong> includes access to all scheduled residency dates across February–March 2027.` +
+        `<span class="mult">×1.5</span>` +
+        `<div class="period-price-row">` +
+        `<span>Adjusted booth fee</span>` +
+        `<span class="final">CAD $${selectedPackage.price.toLocaleString()}</span>` +
+        `</div>`;
+    } else {
+      note.innerHTML =
+        `<strong>${period}</strong> is priced at the standard booth rate (no full-residency multiplier).` +
+        `<div class="period-price-row">` +
+        `<span>Booth fee</span>` +
+        `<span class="final">CAD $${selectedPackage.price.toLocaleString()}</span>` +
+        `</div>`;
+    }
+
+    if (document.getElementById('summarySize').textContent !== '') {
+      document.getElementById('summaryPrice').textContent = 'CAD $' + selectedPackage.price.toLocaleString();
+      document.getElementById('summaryNote').textContent =
+        (mult === 1.5 ? 'Full residency ×1.5 applied. ' : '') +
+        'Booth fee only. Taxes, electricity, insurance and other charges are not included.';
+    }
+  }
+
+  function goToPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelector('.mobile-container').scrollTop = 0;
+
+    if (id === 'page-booth') {
+      updatePeriodPricing();
+    }
+    if (id === 'page-review') {
+      refreshSelectedPrice();
+      document.getElementById('summarySize').textContent = selectedPackage.size;
+      document.getElementById('summaryPrice').textContent = 'CAD $' + selectedPackage.price.toLocaleString();
+      const mult = getMultiplier();
+      document.getElementById('summaryNote').textContent =
+        (mult === 1.5 ? 'Full residency ×1.5 applied. ' : '') +
+        'Booth fee only. Taxes, electricity, insurance and other charges are not included.';
+    }
+    if (id === 'page-payment') {
+      refreshSelectedPrice();
+      const period = getPeriod();
+      const mult = getMultiplier();
+      document.getElementById('paySummarySize').textContent = selectedPackage.size;
+      document.getElementById('paySummaryDesc').textContent = selectedPackage.desc;
+      document.getElementById('paySummaryPeriod').textContent = period;
+      document.getElementById('paySummaryBase').textContent = 'CAD $' + selectedPackage.basePrice.toLocaleString();
+      document.getElementById('paySummaryMult').textContent = '×' + mult;
+      document.getElementById('paySummaryMultRow').style.display = mult === 1.5 ? 'flex' : 'none';
+      document.getElementById('paySummaryTotal').textContent = 'CAD $' + selectedPackage.price.toLocaleString();
+    }
+    if (id === 'page-auto') {
+      refreshSelectedPrice();
+      document.getElementById('autoPkgSize').textContent = selectedPackage.size;
+      document.getElementById('autoPkgTotal').textContent = 'CAD $' + selectedPackage.price.toLocaleString();
+      document.getElementById('autoEmailText').textContent = PAYMENT_EMAILS.paymentEmailAuto || '';
+    }
+    if (id === 'page-manual') {
+      refreshSelectedPrice();
+      document.getElementById('manualPkgSize').textContent = selectedPackage.size;
+      document.getElementById('manualPkgTotal').textContent = 'CAD $' + selectedPackage.price.toLocaleString();
+      document.getElementById('manualEmailText').textContent = PAYMENT_EMAILS.paymentEmailManual || '';
+    }
+  }
+
+  function toggleLoading(show) {
+    document.getElementById('loading-overlay').classList.toggle('active', show);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg || 'Copied!';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function getOrCreateRequestId() {
+    if (!paymentRequestId) {
+      paymentRequestId = Math.random().toString(36).substring(2, 10);
+    }
+    return paymentRequestId;
+  }
+
+  /* ---------- STEP 1: APPLICANT ---------- */
+  function validateApplicant() {
+    const fullName = document.getElementById('fullName').value.trim();
+    const companyName = document.getElementById('companyName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const address = document.getElementById('address').value.trim();
+
+    if (!fullName || !companyName || !email || !phone || !address) {
+      return alert('Please fill in all required fields.');
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return alert('Please enter a valid email address.');
+    }
+
+    formData.applicant = {
+      fullName,
+      companyName,
+      regNumber: document.getElementById('regNumber').value.trim(),
+      email,
+      phone,
+      address
+    };
+    goToPage('page-business');
+  }
+
+  /* ---------- STEP 2: BUSINESS ---------- */
+  function validateBusiness() {
+    const category = document.getElementById('category').value;
+    const description = document.getElementById('description').value.trim();
+
+    if (!category || !description) {
+      return alert('Please select a category and describe your products or services.');
+    }
+
+    formData.business = {
+      category,
+      description,
+      experience: document.getElementById('experience').value.trim()
+    };
+    goToPage('page-booth');
+  }
+
+  /* ---------- BOOTH ROW SELECTION ---------- */
+  document.querySelectorAll('#boothList .booth-row').forEach(row => {
+    row.addEventListener('click', () => {
+      document.querySelectorAll('#boothList .booth-row').forEach(r => r.classList.remove('selected'));
+      row.classList.add('selected');
+      const base = parseInt(row.dataset.price, 10);
+      selectedPackage = {
+        size: row.dataset.size,
+        desc: row.querySelector('.booth-desc').textContent.trim(),
+        basePrice: base,
+        price: computePrice(base)
+      };
+      updatePeriodPricing();
+    });
+  });
+
+  /* ---------- RADIO PILLS ---------- */
+  document.querySelectorAll('#powerRow .radio-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('#powerRow .radio-pill').forEach(p => p.classList.remove('selected'));
+      pill.classList.add('selected');
+      const input = pill.querySelector('input');
+      if (input) input.checked = true;
+    });
+  });
+
+  /* ---------- SUBMIT → PAYMENT (SENDS APPLICATION TO TELEGRAM) ---------- */
+  async function goToPayment() {
+    const ackPrices = document.getElementById('ackPrices').checked;
+    const ackAccurate = document.getElementById('ackAccurate').checked;
+    const ackDeclaration = document.getElementById('ackDeclaration').checked;
+
+    if (!ackPrices || !ackAccurate || !ackDeclaration) {
+      return alert('Please tick all acknowledgment and declaration boxes before submitting.');
+    }
+
+    refreshSelectedPrice();
+
+    formData.booth = {
+      package: selectedPackage,
+      period: getPeriod(),
+      multiplier: getMultiplier(),
+      power: document.querySelector('input[name="power"]:checked')?.value || 'Yes'
+    };
+    formData.acknowledgments = { ackPrices, ackAccurate, ackDeclaration };
+
+    try {
+      await fetch('/api/application', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          applicant: formData.applicant,
+          business: formData.business,
+          booth: formData.booth,
+          payment: { method: paymentMethod, status: 'Pending' }
+        })
+      });
+    } catch (err) {
+      console.error('Application send error:', err);
+    }
+
+    goToPage('page-payment');
+  }
+
+  /* ---------- PAYMENT METHOD ---------- */
+  function selectPayment(method) {
+    paymentMethod = method;
+    document.getElementById('optAuto').classList.toggle('selected', method === 'auto');
+    document.getElementById('optManual').classList.toggle('selected', method === 'manual');
+  }
+
+  function proceedPayment() {
+    if (paymentMethod === 'auto') {
+      goToPage('page-auto');
+    } else {
+      goToPage('page-manual');
+    }
+  }
+
+  /* ---------- COPY EMAIL ---------- */
+  async function copyEmail(which) {
+    const emailToCopy = which === 'manual' ? PAYMENT_EMAILS.paymentEmailManual : PAYMENT_EMAILS.paymentEmailAuto;
+    try {
+      await navigator.clipboard.writeText(emailToCopy);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = emailToCopy;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    const banner = which === 'auto'
+      ? document.getElementById('autoCopiedBanner')
+      : document.getElementById('manualCopiedBanner');
+    if (banner) {
+      banner.classList.add('show');
+      setTimeout(() => banner.classList.remove('show'), 2500);
+    }
+    showToast('Email copied!');
+  }
+
+  /* ---------- GENERATE RECEIPT DATA ---------- */
+  function buildReceiptData(paymentInfo) {
+    const app = formData.applicant || {};
+    const pkg = selectedPackage;
+
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    const randomNum = Math.floor(100000 + Math.random() * 900000);
+    const receiptNo = 'BBT-2027-' + randomNum;
+    const boothRef = 'VB-2027-' + Math.floor(100 + Math.random() * 900);
+
+    receiptData = {
+      issuedTo: app.fullName || 'Vendor',
+      company: app.companyName || '',
+      address: app.address || '',
+      email: app.email || '',
+      phone: app.phone || '',
+      category: formData.business?.category || '',
+      boothSize: pkg.size,
+      boothDesc: pkg.desc,
+      baseAmount: pkg.basePrice,
+      amount: pkg.price,
+      period: getPeriod(),
+      multiplier: getMultiplier(),
+      receiptNo,
+      dateStr,
+      boothRef,
+      paymentMethod: paymentInfo.method,
+      reference: paymentInfo.reference || ''
+    };
+  }
+
+  /* ---------- OPEN RECEIPT WINDOW ---------- */
+  function openReceipt() {
+    if (!receiptData) buildReceiptData({ method: paymentMethod, reference: formData.manualPayment?.reference || '' });
+    const r = receiptData;
+
+    const baseRow = r.multiplier === 1.5
+      ? `<tr>
+           <td>Vendor Booth — ${r.boothSize} (base fee)</td>
+           <td>$${r.baseAmount.toFixed(2)}</td>
+           <td>$${r.baseAmount.toFixed(2)}</td>
+         </tr>
+         <tr>
+           <td>Full Residency Surcharge (×1.5)</td>
+           <td>$${(r.amount - r.baseAmount).toFixed(2)}</td>
+           <td>$${(r.amount - r.baseAmount).toFixed(2)}</td>
+         </tr>`
+      : `<tr>
+           <td>Vendor Booth — ${r.boothSize}</td>
+           <td>$${r.amount.toFixed(2)}</td>
+           <td>$${r.amount.toFixed(2)}</td>
+         </tr>`;
+
+    const receiptHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Vendor Booth Receipt — ${r.receiptNo}</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+  body { background: #f3f0f8; padding: 24px; color: #2d1238; }
+  .receipt { max-width: 780px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 32px rgba(88, 28, 135, 0.15); position: relative; }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; padding: 24px 28px 12px; border-bottom: 2px solid #6b21a8; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-logo { width: 46px; height: 46px; border-radius: 50%; background: #dc2626; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; font-size: 20px; }
+  .brand-title { font-size: 22px; font-weight: 900; color: #581c87; letter-spacing: 0.5px; }
+  .brand-sub { font-size: 12px; color: #581c87; letter-spacing: 2px; font-weight: 700; margin-top: 2px; }
+  .brand-addr { font-size: 11.5px; color: #444; margin-top: 4px; }
+  .portal-pill { border: 2px solid #581c87; border-radius: 10px; padding: 10px 16px; font-size: 13px; font-weight: 800; color: #581c87; display: flex; align-items: center; gap: 8px; }
+  .portal-pill .dot { width: 22px; height: 22px; border-radius: 50%; background: #581c87; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+  .body { padding: 22px 28px 26px; }
+  .row-top { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .issued-label { font-size: 11px; font-weight: 800; color: #6b21a8; letter-spacing: 1.2px; text-transform: uppercase; }
+  .issued-name { font-size: 20px; font-weight: 900; color: #1f1224; margin-top: 4px; }
+  .issued-company { font-size: 14.5px; font-weight: 700; color: #2d1238; margin-top: 2px; }
+  .issued-address { font-size: 13px; color: #4b3556; margin-top: 2px; line-height: 1.45; }
+  .right-title { text-align: right; }
+  .right-title h1 { font-size: 30px; font-weight: 900; color: #6b21a8; letter-spacing: 0.5px; line-height: 1.05; }
+  .receipt-meta { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+  .meta-row { display: flex; gap: 10px; font-size: 13.5px; }
+  .meta-label { color: #6b21a8; font-weight: 800; }
+  .meta-val { color: #1f1224; font-weight: 600; }
+
+  .table { width: 100%; border-collapse: collapse; margin-top: 22px; overflow: hidden; border-radius: 12px; }
+  .table thead th { background: #6b21a8; color: #ffffff; font-size: 13px; font-weight: 800; padding: 12px 14px; text-align: left; }
+  .table thead th:nth-child(2), .table thead th:nth-child(3) { text-align: right; }
+  .table tbody td { padding: 12px 14px; border-bottom: 1px solid #e9d5f5; font-size: 14px; color: #1f1224; }
+  .table tbody td:nth-child(2), .table tbody td:nth-child(3) { text-align: right; font-weight: 700; }
+  .total-row td { background: #f3e8fa; font-weight: 900; font-size: 17px; color: #581c87; padding: 14px; border-top: 2px solid #6b21a8; }
+  .total-row td:last-child { text-align: right; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+  .info-card { border: 2px solid #6b21a8; border-radius: 12px; overflow: hidden; }
+  .info-head { background: #6b21a8; color: #ffffff; font-size: 14px; font-weight: 800; padding: 10px 14px; display: flex; align-items: center; gap: 8px; }
+  .info-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; }
+  .info-row { display: grid; grid-template-columns: 120px 1fr; font-size: 12.5px; gap: 6px; }
+  .info-row .k { font-weight: 800; color: #2d1238; }
+  .info-row .v { color: #1f1224; font-weight: 600; word-break: break-word; }
+
+  .confirm-box { margin-top: 20px; background: #f3e8fa; border: 2px solid #c084fc; border-radius: 14px; padding: 16px 18px; display: flex; align-items: center; gap: 16px; }
+  .confirm-icon { width: 48px; height: 48px; border-radius: 50%; background: #6b21a8; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; flex-shrink: 0; }
+  .confirm-title { font-size: 19px; font-weight: 900; color: #581c87; }
+  .confirm-desc { font-size: 12.5px; color: #2d1238; line-height: 1.5; margin-top: 3px; }
+
+  .footer { margin-top: 22px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+  .contact-title { font-size: 12.5px; font-weight: 900; color: #581c87; }
+  .contact-line { font-size: 12.5px; color: #1f1224; margin-top: 5px; display: flex; align-items: center; gap: 8px; }
+  .see-you { font-size: 22px; font-style: italic; font-weight: 800; color: #581c87; transform: rotate(-3deg); }
+  .wave { height: 28px; background: linear-gradient(135deg, #4c1d95 0%, #6b21a8 55%, #9333ea 100%); margin-top: 12px; border-top-left-radius: 50% 100%; border-top-right-radius: 50% 100%; }
+
+  .print-btn { display: block; margin: 20px auto 0; background: #6b21a8; color: #fff; border: none; border-radius: 10px; padding: 14px 34px; font-size: 15px; font-weight: 900; cursor: pointer; }
+  .print-btn:hover { background: #581c87; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .receipt { box-shadow: none; border-radius: 0; }
+    .print-btn { display: none; }
+  }
+  @media (max-width: 600px) {
+    .two-col { grid-template-columns: 1fr; }
+    .right-title h1 { font-size: 24px; }
+    .info-row { grid-template-columns: 100px 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="receipt">
+    <div class="top">
+      <div>
+        <div class="brand">
+          <div class="brand-logo">R</div>
+          <div>
+            <div class="brand-title">ROGERS CENTRE</div>
+            <div class="brand-sub">TORONTO, CANADA</div>
+          </div>
+        </div>
+        <div class="brand-addr">1 Blue Jays Way, Toronto, ON M5V 1J1</div>
+      </div>
+      <div class="portal-pill"><span class="dot">⌂</span> Vendor Portal</div>
+    </div>
+
+    <div class="body">
+      <div class="row-top">
+        <div>
+          <div class="issued-label">Issued To</div>
+          <div class="issued-name">${r.issuedTo}</div>
+          <div class="issued-company">${r.company}</div>
+          <div class="issued-address">${r.address}</div>
+        </div>
+        <div class="right-title">
+          <h1>VENDOR BOOTH<br>RECEIPT</h1>
+          <div class="receipt-meta">
+            <div class="meta-row"><span class="meta-label">Receipt #</span><span class="meta-val">${r.receiptNo}</span></div>
+            <div class="meta-row"><span class="meta-label">Receipt date</span><span class="meta-val">${r.dateStr}</span></div>
+          </div>
+        </div>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr><th>Description</th><th>Unit Price (CAD)</th><th>Amount (CAD)</th></tr>
+        </thead>
+        <tbody>
+          ${baseRow}
+          <tr>
+            <td>Processing Fee</td>
+            <td>$0.00</td>
+            <td>$0.00</td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="2">Total Paid (CAD)</td>
+            <td>$${r.amount.toFixed(2)}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="two-col">
+        <div class="info-card">
+          <div class="info-head">👤 Vendor Details</div>
+          <div class="info-body">
+            <div class="info-row"><span class="k">Business Name</span><span class="v">${r.company || '—'}</span></div>
+            <div class="info-row"><span class="k">Contact Person</span><span class="v">${r.issuedTo}</span></div>
+            <div class="info-row"><span class="k">Email</span><span class="v">${r.email}</span></div>
+            <div class="info-row"><span class="k">Phone</span><span class="v">${r.phone}</span></div>
+            <div class="info-row"><span class="k">Category</span><span class="v">${r.category || '—'}</span></div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-head">📅 Booth Information</div>
+          <div class="info-body">
+            <div class="info-row"><span class="k">Booth Size</span><span class="v">${r.boothSize}</span></div>
+            <div class="info-row"><span class="k">Booth Reference</span><span class="v">${r.boothRef}</span></div>
+            <div class="info-row"><span class="k">Participation</span><span class="v">${r.period}</span></div>
+            <div class="info-row"><span class="k">Event</span><span class="v">Backstreet Boys Toronto 2027</span></div>
+            <div class="info-row"><span class="k">Location</span><span class="v">Rogers Centre, Toronto, ON</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="confirm-box">
+        <div class="confirm-icon">✓</div>
+        <div>
+          <div class="confirm-title">Registration Confirmed</div>
+          <div class="confirm-desc">
+            Your vendor booth application and payment have been successfully processed.<br>
+            Thank you for your participation in the Backstreet Boys Toronto 2027 residency.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div>
+          <div class="contact-title">For any inquiries, please contact:</div>
+          <div class="contact-line">✉ vendors@rogerscentre.com</div>
+          <div class="contact-line">☎ +1 416-341-2222</div>
+        </div>
+        <div class="see-you">See you at the show!</div>
+      </div>
+    </div>
+    <div class="wave"></div>
+  </div>
+
+  <button class="print-btn" onclick="window.print()">⬇ Download / Print PDF</button>
+</body>
+</html>`;
+
+    const win = window.open('', '_blank');
+    if (!win) {
+      alert('Please allow pop-ups to view and download the receipt.');
+      return;
+    }
+    win.document.open();
+    win.document.write(receiptHTML);
+    win.document.close();
+  }
+
+  /* ---------- SUBMIT PAYMENT FOR VERIFICATION ---------- */
+  async function submitPayment(method, extra = {}) {
+    const requestId = getOrCreateRequestId();
+    toggleLoading(true);
+
+    try {
+      await fetch('/api/payment-confirm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          requestId,
+          applicant: formData.applicant,
+          booth: formData.booth,
+          payment: {
+            method,
+            status: 'Processed',
+            ...extra
+          }
+        })
+      });
+    } catch (err) {
+      console.error('Payment submit error:', err);
+    }
+
+    startPaymentStatusPolling(requestId, extra.sender || formData.applicant?.fullName || 'Vendor');
+  }
+
+  function startPaymentStatusPolling(requestId, displayName) {
+    let stopped = false;
+
+    async function poll() {
+      if (stopped) return;
+
+      try {
+        const res = await fetch(`/api/payment-status/${requestId}`);
+        if (res.ok) {
+          const data = await res.json();
+
+          if (data.status === 'approved') {
+            stopped = true;
+            toggleLoading(false);
+            const btn = document.getElementById('downloadReceiptBtn');
+            if (btn) btn.style.display = 'inline-flex';
+            document.getElementById('doneTitle').textContent = 'Payment Verified';
+            document.getElementById('doneDesc').textContent =
+              `Thank you, ${displayName}. Your payment for ${selectedPackage.size} (CAD $${selectedPackage.price.toLocaleString()}) has been verified and your vendor application is confirmed. You can download your receipt below.`;
+            goToPage('page-done');
+            return;
+          }
+
+          if (data.status === 'rejected') {
+            stopped = true;
+            toggleLoading(false);
+            const btn = document.getElementById('downloadReceiptBtn');
+            if (btn) btn.style.display = 'none';
+            document.getElementById('doneTitle').textContent = 'Payment Not Verified';
+            document.getElementById('doneDesc').textContent =
+              'Your payment could not be verified. Please complete the payment first and then submit again before continuing.';
+            goToPage('page-done');
+            return;
+          }
+        }
+      } catch (err) {
+        console.error('Payment status poll error:', err);
+      }
+
+      setTimeout(poll, 2000);
+    }
+
+    poll();
+  }
+
+  /* ---------- AUTO PAYMENT SUBMIT ---------- */
+  async function submitAutoPayment() {
+    const name = document.getElementById('autoName').value.trim();
+    if (!name) return alert('Please enter your name.');
+
+    refreshSelectedPrice();
+    formData.autoPayment = {
+      name,
+      email: PAYMENT_EMAILS.paymentEmailAuto,
+      amount: selectedPackage.price,
+      package: selectedPackage.size
+    };
+
+    buildReceiptData({ method: 'Auto Payment', reference: '' });
+    await submitPayment('Auto Payment');
+  }
+
+  /* ---------- MANUAL PAYMENT SUBMIT ---------- */
+  async function submitManualPayment() {
+    const sender = document.getElementById('manualSender').value.trim();
+    const ref = document.getElementById('manualRef').value.trim();
+    if (!sender || !ref) return alert('Please enter the sender name and payment reference.');
+
+    refreshSelectedPrice();
+    formData.manualPayment = {
+      sender,
+      reference: ref,
+      email: PAYMENT_EMAILS.paymentEmailManual,
+      amount: selectedPackage.price,
+      package: selectedPackage.size
+    };
+
+    buildReceiptData({ method: 'Manual Payment', reference: ref });
+    await submitPayment('Manual Payment', { sender, reference: ref });
+  }
+
+  /* ---------- INIT ---------- */
+  loadPaymentConfig().then(() => {
+    const autoEl = document.getElementById('autoEmailText');
+    const manualEl = document.getElementById('manualEmailText');
+    if (autoEl) autoEl.textContent = PAYMENT_EMAILS.paymentEmailAuto || '';
+    if (manualEl) manualEl.textContent = PAYMENT_EMAILS.paymentEmailManual || '';
+  });
+</script>
+</body>
+</html>
